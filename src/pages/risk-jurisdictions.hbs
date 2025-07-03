@@ -1,0 +1,97 @@
+{{#extend "layouts/base-without" avatar="true"}}
+    {{#content "head" mode="append"}}{{/content}}
+
+    {{#content "body"}}
+
+        <div class="p-16 px-6 lg:px-10 xl:px-16">
+            {{> partials/breadcrumb }}
+
+            <h2 class="font-inter text-2xl font-bold tracking-[-0.56px] text-gray-900 lg:text-[28px] lg:leading-[36px]">High-risk residence countries</h2>
+
+            <div class="mt-8 space-y-4 lg:space-y-8">
+
+                <div class="rounded-2xl border border-solid border-gray-300 bg-white p-6">
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                        <div class="max-w-[850px]">
+                            <div class="font-inter text-base/6 font-bold text-[#182230]">Customers with expired CDD files</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button
+                                type="button"
+                                class="shadow-xs flex cursor-pointer items-center gap-2 rounded-lg border border-solid border-gray-300 bg-white px-3.5 py-2 text-sm/5 font-semibold text-gray-700"
+                            >
+                                <svg class="stroke-current text-gray-700" fill="none" width="20" height="20">
+                                    <use xlink:href="/src/images/icons/icons.svg#calendar" />
+                                </svg>
+                                Last 30 days
+                            </button>
+                            <button
+                                type="button"
+                                class="shadow-xs flex cursor-pointer items-center gap-2 rounded-lg border border-solid border-gray-300 bg-white px-3.5 py-2 text-sm/5 font-semibold text-gray-700"
+                            >
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-6 px-2">
+                        <img src="/src/images/charts/img5.png" class="w-full" alt="" />
+                    </div>
+                </div>
+
+                <div class="mt-6 rounded-2xl bg-white">
+                    <table id="myTable" class="table" data-search-label="Client's customer countries">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Country</th>
+                                <th>Private customers</th>
+                                <th>Corporate customers</th>
+                                <th>Total customers</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-t border-gray-200">
+                                <td class="font-inter !py-5 text-left text-sm/5 text-gray-600"><span>1</span></td>
+                                <td class="font-inter !py-5 text-left text-sm/5 font-semibold text-gray-900">France</td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>3,019</span></td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>2,092</span></td>
+                                <td class="text-secondary-700 font-inter !py-5 text-left text-sm/5"><span>5,111</span></td>
+                            </tr>
+                            <tr class="border-t border-gray-200">
+                                <td class="font-inter !py-5 text-left text-sm/5 text-gray-600"><span>2</span></td>
+                                <td class="font-inter !py-5 text-left text-sm/5 font-semibold text-gray-900">Lithuania</td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>6,392</span></td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>8,483</span></td>
+                                <td class="text-secondary-700 font-inter !py-5 text-left text-sm/5"><span>14,875</span></td>
+                            </tr>
+                            <tr class="border-t border-gray-200">
+                                <td class="font-inter !py-5 text-left text-sm/5 text-gray-600"><span>3</span></td>
+                                <td class="font-inter !py-5 text-left text-sm/5 font-semibold text-gray-900">Italy</td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>17,543</span></td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>7,492</span></td>
+                                <td class="text-secondary-700 font-inter !py-5 text-left text-sm/5"><span>18,335</span></td>
+                            </tr>
+                            <tr class="border-t border-gray-200">
+                                <td class="font-inter !py-5 text-left text-sm/5 text-gray-600"><span>4</span></td>
+                                <td class="font-inter !py-5 text-left text-sm/5 font-semibold text-gray-900">United Kingdom</td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>10,017</span></td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>10,003</span></td>
+                                <td class="text-secondary-700 font-inter !py-5 text-left text-sm/5"><span>20,020</span></td>
+                            </tr>
+                            <tr class="border-t border-gray-200">
+                                <td class="font-inter !py-5 text-left text-sm/5 text-gray-600"><span>5</span></td>
+                                <td class="font-inter !py-5 text-left text-sm/5 font-semibold text-gray-900">Spain</td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>8,262</span></td>
+                                <td class="text-brand-600 font-inter !py-5 text-left text-sm/5 font-semibold"><span>5,261</span></td>
+                                <td class="text-secondary-700 font-inter !py-5 text-left text-sm/5"><span>13,523</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    {{/content}}
+
+    {{#content "foot" mode="prepend"}}{{/content}}
+{{/extend}}

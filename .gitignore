@@ -1,0 +1,6 @@
+/node_modules/
+/dist/
+tailwindcss-config.full.js
+
+.DS_Store
+.idea

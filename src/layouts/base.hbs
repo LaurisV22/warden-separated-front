@@ -1,0 +1,40 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta http-equiv="x-ua-compatible" content="ie=edge" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="robots" content="noindex, nofollow" />
+
+        {{#block "head"}}
+            <title>Front-end</title>
+
+            <link rel="icon" type="image/x-icon" href="/src/images/favicon.png" />
+            <link rel="preconnect" href="https://fonts.bunny.net" />
+            <link href="https://fonts.bunny.net/css?family=dm-sans:100,200,300,400,500,600,700,800,900|inter:100,200,300,400,500,600,700,800,900" rel="stylesheet" />
+            <link rel="stylesheet" href="/src/css/style.css" />
+        {{/block}}
+    </head>
+
+    <body
+        class="body"
+        x-data="{ dropdown: null, collapse: false }"
+        :class="{ 'collapsed': collapse, '': !(collapse) }"
+        x-on:resize.window="dropdown = false, collapse = false"
+        x-on:keydown.escape.prevent.stop="dropdown = false, collapse = false"
+    >
+        <div id="app">
+            {{> partials/header }}
+
+            <main role="main" class="w-full flex-auto">
+                {{#block "body"}}{{/block}}
+            </main>
+
+            {{> partials/footer }}
+        </div>
+
+        {{#block "foot"}}
+            <script type="module" src="/src/js/main.js"></script>
+        {{/block}}
+    </body>
+</html>

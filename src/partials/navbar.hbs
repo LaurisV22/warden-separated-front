@@ -1,0 +1,122 @@
+<div class="col:lg:w-auto col:w-[295px] fixed inset-y-0 z-50 flex w-auto flex-col transition-all duration-300 ease-linear lg:w-[295px]">
+    <div class="col:gap-y-6 bg-gradient-blue col:pt-8 flex grow flex-col gap-y-6 overflow-y-auto border-r border-gray-200 px-4 pt-8 lg:gap-y-8 lg:pt-9">
+        <div class="col:h-10 flex h-10 shrink-0 items-center gap-2 px-2 lg:h-14">
+            <img class="h-8 w-auto" src="/src/images/logo.svg" alt="Warden" />
+            <div class="col:lg:hidden col:block hidden text-[32px] font-bold text-white lg:block">Warden</div>
+        </div>
+        <button
+            type="button"
+            class="hover:bg-brand-50 absolute -right-4 top-16 flex cursor-pointer items-center justify-center rounded-lg border border-solid border-gray-300 bg-white p-2"
+            aria-label="Collapse menu"
+            x-on:click="collapse = !collapse"
+        ><svg class="stroke-current text-gray-500" fill="none" width="14" height="14" tabindex="-1">
+                <use xlink:href="/src/images/icons/icons.svg#code" />
+            </svg>
+            <span class="sr-only">Collapse menu</span></button>
+        <nav class="flex flex-1 flex-col">
+            <ul role="list" class="navbar-menu">
+                <li>
+                    <ul role="list" class="space-y-1">
+                        <li>
+                            <a href="#" class="navbar__link current">
+                                <svg class="shrink-0 stroke-current text-white" fill="none" width="24" height="24">
+                                    <use xlink:href="/src/images/icons/icons.svg#dashboard" />
+                                </svg>
+                                <span class="navbar__title">Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="navbar__link">
+                                <svg class="shrink-0 stroke-current text-white" fill="none" width="24" height="24">
+                                    <use xlink:href="/src/images/icons/icons.svg#monitoring" />
+                                </svg>
+                                <span class="navbar__title">KRI Monitoring</span>
+                            </a>
+                        </li>
+                        <li class="children" :class="{'open': dropdown == '1'}">
+                            <a href="#" class="navbar__link" x-on:click="dropdown !== '1' ? dropdown = '1' : dropdown = null">
+                                <svg class="shrink-0 stroke-current text-white" fill="none" width="24" height="24">
+                                    <use xlink:href="/src/images/icons/icons.svg#alerts" />
+                                </svg>
+                                <span class="navbar__title">Risk Indicator Alerts</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="#" class="menu__link current">Submenu item</a></li>
+                                <li><a href="#" class="menu__link">Submenu item</a></li>
+                                <li><a href="#" class="menu__link">Submenu item</a></li>
+                            </ul>
+                        </li>
+                        <li class="children" :class="{'open': dropdown == '2'}">
+                            <a href="#" class="navbar__link" x-on:click="dropdown !== '2' ? dropdown = '2' : dropdown = null">
+                                <svg class="shrink-0 stroke-current text-white" fill="none" width="24" height="24">
+                                    <use xlink:href="/src/images/icons/icons.svg#reports" />
+                                </svg>
+                                <span class="navbar__title">Reports</span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li><a href="#" class="menu__link">Submenu item</a></li>
+                                <li><a href="#" class="menu__link">Submenu item</a></li>
+                                <li><a href="#" class="menu__link">Submenu item</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" class="navbar__link">
+                                <svg class="shrink-0 stroke-current text-white" fill="none" width="24" height="24">
+                                    <use xlink:href="/src/images/icons/icons.svg#search" />
+                                </svg>
+                                <span class="navbar__title">Internal Investigations</span>
+                                <div class="col:hidden text-brand-700 font-inter bg-brand-50 ml-auto hidden w-[30px] rounded-lg px-2 py-0.5 text-center text-sm font-semibold lg:inline-flex">10</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="navbar__link">
+                                <svg class="shrink-0 stroke-current text-white" fill="none" width="24" height="24">
+                                    <use xlink:href="/src/images/icons/icons.svg#decision" />
+                                </svg>
+                                <span class="navbar__title">Decision Log</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="mt-auto">
+                    <div class="space-y-6">
+                        <a href="#" class="hover:bg-brand-700 col:w-12 flex items-center gap-2 rounded-md px-3 py-2">
+                            <svg class="shrink-0 stroke-current text-white" fill="none" width="24" height="24">
+                                <use xlink:href="/src/images/icons/icons.svg#settings" />
+                            </svg>
+                            <div class="text-brand-50 font-inter col:lg:hidden col:block hidden text-base/6 lg:block">Settings</div>
+                        </a>
+                        <div
+                            class="col:lg:justify-center col:justify-between col:lg:pl-0 col:pl-3 border-brand-600 flex items-center justify-center gap-x-3 border-t border-solid pb-8 pl-0 pt-6 lg:justify-between lg:pl-3"
+                        >
+
+                            <div class="flex items-center justify-between gap-x-3">
+                                {{#if avatar}}
+                                    <img class="bg-brand-50 size-10 rounded-full" src="/src/images/avatar.png" srcset="/src/images/avatar@2x.png 2x" alt="Avatar" />
+                                {{else}}
+                                    <span class="bg-brand-50 text-brand-600 font-inter flex size-10 items-center justify-center rounded-full text-center text-base/6 font-medium uppercase">NS</span>
+                                {{/if}}
+                                <span class="sr-only">Your profile</span>
+                                <div class="col:lg:hidden col:block hidden lg:block">
+                                    <div aria-hidden="true" class="font-inter text-sm/5 font-bold text-white">Name Surname</div>
+                                    <div class="font-inter text-sm/5 font-normal text-gray-300">info@domain.com</div>
+                                </div>
+                            </div>
+
+                            <div class="col:lg:hidden col:flex hidden items-center justify-between gap-2 lg:flex">
+
+                                <a href="#" class="hover:bg-brand-700 active:bg-brand-800 flex shrink-0 items-center justify-center rounded-lg p-2">
+                                    <svg class="text-brand-50 shrink-0 stroke-current" tabindex="-1" fill="none" width="20" height="20">
+                                        <use xlink:href="/src/images/icons/icons.svg#logout" />
+                                    </svg>
+                                    <span class="sr-only">Log out</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>

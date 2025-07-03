@@ -1,0 +1,69 @@
+.form-element {
+    @apply block w-full py-2;
+}
+
+.form-label {
+    @apply font-inter mb-4 block cursor-pointer text-sm/5 font-bold text-gray-900;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    @apply font-inter block w-full rounded-lg border border-solid border-gray-300 bg-white text-base/6 text-gray-900;
+    @apply read-only:bg-gray-50;
+    @apply read-only:hover:border-gray-300;
+    @apply read-only:focus:border-gray-300 read-only:focus:ring-transparent;
+}
+
+.form-textarea {
+    resize: none;
+}
+
+.form-checkbox,
+.form-radio {
+    cursor: pointer;
+}
+
+.form-radio-group {
+    @apply relative flex items-center gap-2 sm:gap-3;
+
+    .form-label {
+        @apply font-inter mb-0 cursor-pointer rounded-3xl border border-solid border-gray-300 bg-white px-3 py-1.5 text-sm font-normal text-gray-900 sm:text-base;
+        @apply hover:border-brand-600;
+    }
+
+    .input-radio {
+        @apply hidden h-4 w-4 cursor-pointer border-transparent bg-white focus:ring-transparent;
+
+        &:checked {
+            @apply bg-contain bg-no-repeat;
+
+            background-size: 10px 7px;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='10' height='7' viewBox='0 0 10 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M0.540217 3.03501C0.709011 3.03405 0.836447 3.11193 0.955477 3.21418C1.76044 3.90488 2.56675 4.59365 3.37172 5.28435C3.47326 5.37121 3.57851 5.44877 3.71906 5.46512C3.92248 5.48884 4.08691 5.42057 4.22376 5.27602C5.07244 4.37891 5.92279 3.48308 6.77282 2.58662C7.52701 1.79111 8.28053 0.995281 9.03573 0.200736C9.26673 -0.0422113 9.5949 -0.0665701 9.82859 0.138236C10.0552 0.336953 10.0579 0.64913 9.83195 0.88791C7.96782 2.85681 6.10336 4.8257 4.23855 6.79396C3.98839 7.05774 3.67232 7.06863 3.39929 6.82441C2.33138 5.86832 1.26381 4.91224 0.196914 3.9552C-0.136303 3.65616 -0.0303867 3.17571 0.392271 3.05937C0.440017 3.04623 0.49079 3.0427 0.540217 3.03501Z' fill='white'/%3e%3c/svg%3e ");
+
+            + .form-label {
+                @apply border-brand-600 text-brand-600 bg-brand-25 flex items-center gap-2 bg-no-repeat;
+
+                &:before {
+                    @apply block h-5 w-5;
+
+                    content: "";
+                    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3e%3cpath d='M17.5379 4.96209C17.904 5.3282 17.904 5.9218 17.5379 6.28791L9.58969 14.2361C9.12594 14.6999 8.37406 14.6999 7.91031 14.2361L4.33709 10.6629C3.97097 10.2968 3.97097 9.7032 4.33709 9.33709C4.7032 8.97097 5.2968 8.97097 5.66291 9.33709L8.75 12.4242L16.2121 4.96209C16.5782 4.59597 17.1718 4.59597 17.5379 4.96209Z' fill='%231570EF'/%3e%3c/svg%3e");
+                }
+            }
+        }
+        &:disabled {
+            + .form-label {
+                @apply bg-gray-25 cursor-not-allowed text-gray-500;
+                @apply hover:border-gray-300;
+            }
+        }
+    }
+}
+
+.form-flatpickr {
+    @apply w-full max-w-[240px] rounded-lg border border-solid border-gray-300 bg-white bg-no-repeat pl-10 text-sm/5 font-semibold text-gray-700;
+
+    background-position: left 14px center;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3e%3cpath d='M13.3333 1.66699V5.00033M6.66667 1.66699V5.00033M2.5 8.33366H17.5M4.16667 3.33366H15.8333C16.7538 3.33366 17.5 4.07985 17.5 5.00033V16.667C17.5 17.5875 16.7538 18.3337 15.8333 18.3337H4.16667C3.24619 18.3337 2.5 17.5875 2.5 16.667V5.00033C2.5 4.07985 3.24619 3.33366 4.16667 3.33366Z' stroke='%23414651' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+}

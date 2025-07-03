@@ -1,0 +1,126 @@
+{{#extend "layouts/base-without" avatar="true"}}
+    {{#content "head" mode="append"}}{{/content}}
+
+    {{#content "body"}}
+
+        <div class="p-16 px-6 lg:px-10 xl:px-16">
+            <h2 class="font-inter text-[28px] font-bold leading-[36px] tracking-[-0.56px] text-gray-900">Miracle Six Ltd</h2>
+            <div class="text-secondary-700 font-inter mt-2 flex flex-wrap items-center text-base leading-6">
+                <div>New Instant Payments</div>
+                <div class="pointer-events-none flex w-5 items-center justify-center">·</div>
+                <div>msix@info.com</div>
+                <div class="pointer-events-none flex w-5 items-center justify-center">·</div>
+                <div>ID #7873</div>
+            </div>
+            <div class="menu-list">
+                <a href="customer-status.html" class="menu__item active">Customer Status</a>
+                <a href="#" class="menu__item">Ongoing AML</a>
+                <a href="#" class="menu__item">Questionnaire</a>
+                <a href="transactions.html" class="menu__item">Transactions</a>
+                <a href="history.html" class="menu__item">Sessions & History</a>
+            </div>
+
+            <div class="mt-6 rounded-2xl bg-white">
+                <div class="table_tabs">
+                    <a href="" class="tabs_item">Sessions</a>
+                    <a href="" class="tabs_item active">History</a>
+                </div>
+                <table id="table-tabs" class="tabs table" data-search-label="">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                            <th>User</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-gray-200">
+                            <td class="text-secondary-700 font-inter text-sm/5">17.01.2024</td>
+                            <td class="py-3">
+                                <span class="flex items-center gap-3 py-3">
+                                    <span class="rounded-md bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">Low</span>
+                                    <span>
+                                        <svg class="shrink-0 stroke-current text-gray-400" fill="none" width="20" height="20">
+                                            <use xlink:href="/src/images/icons/icons.svg#arrow-bold" />
+                                        </svg>
+                                    </span>
+                                    <span class="rounded-md bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">High</span>
+                                </span>
+                            </td>
+                            <td class="text-secondary-700 font-inter text-sm/5"><span class="block max-w-[350px]">Incorporation country's risk level changed</span></td>
+                            <td class="text-secondary-700 font-inter text-sm/5">Auto</td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="text-secondary-700 font-inter text-sm/5">20.09.2024</td>
+                            <td class="py-3">
+                                <span class="flex items-center gap-3 py-3">
+                                    <span class="text-warning-700 bg-warning-50 rounded-md px-3 py-1 text-xs">Medium</span>
+                                    <span>
+                                        <svg class="shrink-0 stroke-current text-gray-400" fill="none" width="20" height="20">
+                                            <use xlink:href="/src/images/icons/icons.svg#arrow-bold" />
+                                        </svg>
+                                    </span>
+                                    <span class="rounded-md bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">High</span>
+                                </span>
+                            </td>
+                            <td class="text-secondary-700 font-inter text-sm/5"><span class="block max-w-[350px]">Overall risk level changed due to Incorporation country risk level's change</span></td>
+                            <td class="text-secondary-700 font-inter text-sm/5">Admin</td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="text-secondary-700 font-inter text-sm/5">09.10.2024</td>
+                            <td class="py-3">
+                                <span class="flex items-center gap-3 py-3">
+                                    <span class="rounded-md bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">Low</span>
+                                    <span>
+                                        <svg class="shrink-0 stroke-current text-gray-400" fill="none" width="20" height="20">
+                                            <use xlink:href="/src/images/icons/icons.svg#arrow-bold" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-warning-700 bg-warning-50 rounded-md px-3 py-1 text-xs font-medium">Medium</span>
+                                </span>
+                            </td>
+                            <td class="text-secondary-700 font-inter text-sm/5"><span class="block max-w-[350px]">Internal Investigation initiated [Fraud]</span></td>
+                            <td class="text-secondary-700 font-inter text-sm/5">Admin</td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="text-secondary-700 font-inter text-sm/5">25.06.2024</td>
+                            <td class="py-3">
+                                <span class="flex items-center gap-3 py-3">
+                                    <span class="rounded-md bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">Low</span>
+                                    <span>
+                                        <svg class="shrink-0 stroke-current text-gray-400" fill="none" width="20" height="20">
+                                            <use xlink:href="/src/images/icons/icons.svg#arrow-bold" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-warning-700 bg-warning-50 rounded-md px-3 py-1 text-xs font-medium">Medium</span>
+                                </span>
+                            </td>
+                            <td class="text-secondary-700 font-inter text-sm/5"><span class="block max-w-[350px]">Complaint received [Fraud]</span></td>
+                            <td class="text-secondary-700 font-inter text-sm/5">Auto</td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="text-secondary-700 font-inter text-sm/5">14.12.2024</td>
+                            <td class="py-3">
+                                <span class="flex items-center gap-3 py-3">
+                                    <span class="rounded-md bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">Low</span>
+                                    <span>
+                                        <svg class="shrink-0 stroke-current text-gray-400" fill="none" width="20" height="20">
+                                            <use xlink:href="/src/images/icons/icons.svg#arrow-bold" />
+                                        </svg>
+                                    </span>
+                                    <span class="rounded-md bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">High</span>
+                                </span>
+                            </td>
+                            <td class="text-secondary-700 font-inter text-sm/5"><span class="block max-w-[350px]">Complaint received [Fraud]</span></td>
+                            <td class="text-secondary-700 font-inter text-sm/5">Auto</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    {{/content}}
+
+    {{#content "foot" mode="prepend"}}{{/content}}
+{{/extend}}

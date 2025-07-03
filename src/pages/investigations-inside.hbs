@@ -1,0 +1,133 @@
+{{#extend "layouts/base-without" avatar="true"}}
+    {{#content "head" mode="append"}}{{/content}}
+
+    {{#content "body"}}
+        <div class="p-16 px-6 lg:px-10 xl:px-16">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    {{> partials/breadcrumb }}
+
+                    <h2 class="font-inter text-[28px] font-bold leading-[36px] tracking-[-0.56px] text-gray-900">Miracle Six Ltd</h2>
+
+                    <div class="text-secondary-700 font-inter mt-2 flex flex-wrap items-center text-base leading-6">
+                        <div class="flex items-center gap-2">
+                            Case manager - Charlie James
+                            <span class="font-inter bg-error-400 rounded-lg px-2 py-0.5 text-center text-xs/4 font-semibold text-white">Suspended</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <a href="#" class="button button--white">
+                        View documents
+                        <svg class="stroke-current text-gray-700" fill="none" width="20" height="20">
+                            <use xlink:href="/src/images/icons/icons.svg#link" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="bg-error-50 relative my-4 rounded-xl border border-solid border-red-300 p-4 pr-14 lg:my-8">
+                <div class="flex flex-wrap items-start justify-between gap-4 md:flex-nowrap">
+                    <div class="flex items-start gap-4">
+                        <svg class="text-error-500 shrink-0 stroke-current" tabindex="-1" fill="none" width="24" height="24">
+                            <use xlink:href="/src/images/icons/icons.svg#attention-alert"></use>
+                        </svg>
+                        <div class="space-y-1">
+                            <div class="font-inter text-sm/5 font-bold text-gray-900">Detected irregularities in transaction patterns, possibly indicative of money laundering</div>
+                            <div class="font-inter text-secondary-700 text-sm/5">Investigating source of funds, transaction destinations, and frequency of activity to ensure compliance with
+                                regulations and identify any potential illicit activity.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 space-y-4 lg:space-y-8">
+                <div class="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
+                    <div class="space-y-2 rounded-2xl border border-solid border-gray-300 bg-white p-4">
+                        <svg class="text-brand-600 stroke-current" fill="none" width="24" height="24">
+                            <use xlink:href="/src/images/icons/icons.svg#file" />
+                        </svg>
+                        <div class="text-secondary-700 font-inter text-sm/5">Reason of investigation</div>
+                        <div class="text-base/6 font-bold text-gray-900">Transaction Monitoring</div>
+                    </div>
+                    <div class="space-y-2 rounded-2xl border border-solid border-gray-300 bg-white p-4">
+                        <svg class="text-brand-600 stroke-current" fill="none" width="24" height="24">
+                            <use xlink:href="/src/images/icons/icons.svg#dollar" />
+                        </svg>
+                        <div class="text-secondary-700 font-inter text-sm/5">Value of investigation</div>
+                        <div class="text-base/6 font-bold text-gray-900">$ 1010.45</div>
+                    </div>
+                    <div class="space-y-2 rounded-2xl border border-solid border-gray-300 bg-white p-4">
+                        <svg class="text-brand-600 stroke-current" fill="none" width="24" height="24">
+                            <use xlink:href="/src/images/icons/icons.svg#bar-chart" />
+                        </svg>
+                        <div class="text-secondary-700 font-inter text-sm/5">Associated TRX qty.</div>
+                        <div class="text-base/6 font-bold text-gray-900">5</div>
+                    </div>
+                    <div class="space-y-2 rounded-2xl border border-solid border-gray-300 bg-white p-4">
+                        <svg class="text-brand-600 stroke-current" fill="none" width="24" height="24">
+                            <use xlink:href="/src/images/icons/icons.svg#alert-triangle" />
+                        </svg>
+                        <div class="text-secondary-700 font-inter text-sm/5">Type of suspicion</div>
+                        <div class="text-base/6 font-bold text-gray-900">Money Laundering</div>
+                    </div>
+                </div>
+
+                <div class="rounded-[12px] border border-solid border-gray-300 bg-white p-6">
+                    <div class="space-y-6 divide-y divide-gray-300">
+                        <div class="space-y-4 first:pb-6">
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">Investigation start</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">2024/01/05</div>
+                            </div>
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">Date of transaction</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">2024/01/01</div>
+                            </div>
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">SAR/STR name</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">SAR/24/1/2/1</div>
+                            </div>
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">Customer name</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">Company Ltd</div>
+                            </div>
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">Citizenship</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">United Kingdom</div>
+                            </div>
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">Personal/Company code</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">3062387467</div>
+                            </div>
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">Crypto Wallet</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">0x4d51dFCd0a06DcDc92f0C27c1d1A5948eBaDE9e5</div>
+                            </div>
+                        </div>
+                        <div class="space-y-4 first:pb-6">
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">SAR/STR</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">SAR</div>
+                            </div>
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">Funds stopped</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">-</div>
+                            </div>
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">Balance</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">421.14</div>
+                            </div>
+                            <div class="flex items-start gap-16">
+                                <div class="text-secondary-700 font-inter w-full max-w-[200px] text-base/6">FIU submission</div>
+                                <div class="font-inter break-all text-base/6 text-gray-900">2024/01/02</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {{/content}}
+
+    {{#content "foot" mode="prepend"}}{{/content}}
+{{/extend}}

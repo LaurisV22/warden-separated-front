@@ -1,0 +1,89 @@
+.navbar-menu {
+    @apply flex flex-1 flex-col gap-y-7;
+
+    .navbar__link {
+        @apply col:lg:gap-x-0 col:lg:w-12 font-inter text-brand-50 relative flex items-start gap-x-2 rounded-md px-3 py-2 text-base/6;
+
+        &:hover {
+            @apply bg-brand-700;
+        }
+
+        &.current {
+            @apply bg-brand-800 font-bold;
+        }
+
+        .navbar__title {
+            @apply col:lg:hidden col:block;
+            @apply hidden lg:block;
+        }
+    }
+
+    .children {
+        > .navbar__link {
+            @apply pr-0 lg:pr-10;
+            @apply col:lg:pr-0 col:pr-10;
+
+            .navbar__title {
+                @apply pointer-events-none;
+            }
+
+            @media (min-width: 1024px) {
+                &:before {
+                    @apply pointer-events-none absolute right-3 flex h-5 w-5 shrink-0 items-center justify-center bg-no-repeat transition-all duration-300 ease-linear;
+
+                    content: "";
+                    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3e%3cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23EFF8FF' stroke-width='1.66667' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+                }
+            }
+
+            .collapsed & {
+                @media (max-width: 1023px) {
+                    &:before {
+                        @apply pointer-events-none absolute right-3 flex h-5 w-5 shrink-0 items-center justify-center bg-no-repeat transition-all duration-300 ease-linear;
+
+                        content: "";
+                        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3e%3cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23EFF8FF' stroke-width='1.66667' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+                    }
+                }
+            }
+        }
+
+        .sub-menu {
+            @apply hidden pl-12 pr-2;
+
+            .menu__link {
+                @apply font-inter text-brand-50 block rounded-md px-3 py-2 text-base/6;
+
+                &:hover {
+                    @apply bg-brand-700;
+                }
+
+                &.current {
+                    @apply bg-brand-800;
+                }
+            }
+        }
+
+        &.open {
+            > .navbar__link {
+                &:before {
+                    @apply rotate-180;
+                }
+            }
+
+            .sub-menu {
+                @apply block;
+            }
+        }
+    }
+}
+
+.collapsed {
+    .navbar-menu {
+        .navbar__link {
+            &:before {
+                @apply hidden;
+            }
+        }
+    }
+}
