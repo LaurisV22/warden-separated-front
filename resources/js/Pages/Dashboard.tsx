@@ -1,27 +1,156 @@
-import { Card, CardContent } from '@/components/Card';
-import { ChartAreaInteractive } from '@/components/ChartAreaInteractive';
-import { DashboardTable } from '@/components/Features/Dashboard/DashboardTable';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/Card';
+import { ChartAreaInteractive } from '@/components/Charts/ChartAreaInteractive';
+import { ChartBarHorizontalStacked } from '@/components/Charts/ChartBarHorizontalStacked';
+import { ChartBarStacked } from '@/components/Charts/ChartBarStacked';
+import { ChartGauge } from '@/components/Charts/ChartGauge';
+import { ChartLineMultiple } from '@/components/Charts/ChartLineMultiple';
 import Heading from '@/components/Heading';
 import { Button } from '@/components/ui/button';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link } from '@inertiajs/react';
 import { ExternalLinkIcon } from 'lucide-react';
 
 export default function Dashboard() {
+    const horizontalStackedData = [
+        { label: "January", desktop: 186, mobile: 80 },
+        { label: "February", desktop: 305, mobile: 200 },
+        { label: "March", desktop: 237, mobile: 120 },
+        { label: "April", desktop: 73, mobile: 190 },
+        { label: "May", desktop: 209, mobile: 130 },
+        { label: "June", desktop: 214, mobile: 140 },
+    ];
+
+    const stackedData = [
+        { label: "January", desktop: 186, tablet: 30, mobile: 80 },
+        { label: "February", desktop: 305, tablet: 37, mobile: 200 },
+        { label: "March", desktop: 237, tablet: 44, mobile: 120 },
+        { label: "April", desktop: 73, tablet: 32, mobile: 190 },
+        { label: "May", desktop: 209, tablet: 26, mobile: 130 },
+        { label: "June", desktop: 214, tablet: 34, mobile: 140 },
+    ];
+
+    const lineData = [
+        { label: "January", desktop: 186, mobile: 80 },
+        { label: "February", desktop: 305, mobile: 200 },
+        { label: "March", desktop: 237, mobile: 120 },
+        { label: "April", desktop: 73, mobile: 190 },
+        { label: "May", desktop: 209, mobile: 130 },
+        { label: "June", desktop: 214, mobile: 140 },
+    ];
+
+    const areaData = [
+        { date: '2024-01-01', desktop: 222, mobile: 150 },
+        { date: '2024-01-02', desktop: 97, mobile: 180 },
+        { date: '2024-01-03', desktop: 167, mobile: 120 },
+        { date: '2024-01-04', desktop: 242, mobile: 260 },
+        { date: '2024-01-05', desktop: 373, mobile: 290 },
+        { date: '2024-01-06', desktop: 301, mobile: 340 },
+        { date: '2024-01-07', desktop: 245, mobile: 180 },
+    ];
+
     return (
         <AppLayout>
             <Head title="Dashboard" />
             <Heading title="Temporary dashboard" />
 
             <div className="flex h-full flex-1 flex-col gap-4 lg:gap-8 overflow-x-auto">
-                <ChartAreaInteractive />
-
                 <Card>
-                    <CardContent className="px-0">
-                        <DashboardTable />
+                    <CardHeader className="relative">
+                        <CardTitle>Area Chart - Interactive</CardTitle>
+                        <CardDescription>Last 7 days</CardDescription>
+                    </CardHeader>
+                    <CardContent className="px-2 pt-4 sm:px-6">
+                        <ChartAreaInteractive
+                            data={areaData}
+                            dataLabels={{
+                                desktop: "Desktop",
+                                mobile: "Mobile"
+                            }}
+                        />
                     </CardContent>
                 </Card>
+
+                <Card>
+                    <CardHeader className="relative">
+                        <CardTitle>Bar Chart - Stacked</CardTitle>
+                        <CardDescription>January - June 2024</CardDescription>
+                    </CardHeader>
+                    <CardContent className="px-2 pt-4 sm:px-6">
+                        <ChartBarStacked
+                            data={stackedData}
+                            dataLabels={{
+                                desktop: "Desktop",
+                                tablet: "Tablet",
+                                mobile: "Mobile"
+                            }}
+                        />
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="relative">
+                        <CardTitle>Bar Chart - Horizontal Stacked</CardTitle>
+                        <CardDescription>January - June 2024</CardDescription>
+                    </CardHeader>
+                    <CardContent className="px-2 pt-4 sm:px-6">
+                        <ChartBarHorizontalStacked
+                            data={horizontalStackedData}
+                            dataLabels={{
+                                desktop: "Desktop Users",
+                                mobile: "Mobile Users"
+                            }}
+                        />
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="relative">
+                        <CardTitle>Line Chart - Multiple</CardTitle>
+                        <CardDescription>January - June 2024</CardDescription>
+                    </CardHeader>
+                    <CardContent className="px-2 pt-4 sm:px-6">
+                        <ChartLineMultiple
+                            data={lineData}
+                            dataLabels={{
+                                desktop: "Desktop",
+                                mobile: "Mobile"
+                            }}
+                        />
+                    </CardContent>
+                </Card>
+
+                <div className="grid gap-6 md:grid-cols-2">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Gauge Chart - Low</CardTitle>
+                            <CardDescription>Subtitle placeholder</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ChartGauge value={14} />
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Gauge Chart - Medium</CardTitle>
+                            <CardDescription>Subtitle placeholder</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ChartGauge value={23} />
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Gauge Chart - High</CardTitle>
+                            <CardDescription>Subtitle placeholder</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ChartGauge
+                                value={56}
+                                thresholds={{ low: 20, medium: 40 }}
+                            />
+                        </CardContent>
+                    </Card>
+                </div>
 
                 <Card>
                     <CardContent className="flex flex-col gap-4">
@@ -52,21 +181,6 @@ export default function Dashboard() {
                         })()}
                     </CardContent>
                 </Card>
-
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3 lg:gap-8">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                </div>
             </div>
         </AppLayout>
     );

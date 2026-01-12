@@ -256,3 +256,87 @@ export interface PersonDetailCardProps {
     person: PersonDetail;
     fields: PersonDetailField[];
 }
+
+export interface ChartBarHorizontalStackedProps {
+    data: Array<Record<string, unknown>>;
+    dataKeys?: string[];
+    dataLabels?: Record<string, string>;
+    categoryKey?: string;
+    colorConfig?: Record<string, { label?: string; color?: string }>;
+    className?: string;
+    maxBarSize?: number;
+}
+
+export interface BarShapeProps {
+    x?: number;
+    y?: number;
+    width?: number;
+    height?: number;
+    index?: number;
+    fill?: string;
+    radius?: number | [number, number, number, number];
+    [key: string]: unknown;
+}
+
+export interface CustomBarLabelProps {
+    x?: number | string;
+    y?: number | string;
+    width?: number | string;
+    height?: number | string;
+    value?: number | string;
+    index?: number;
+    [key: string]: unknown;
+}
+
+export interface ChartBarStackedProps {
+    data: Array<Record<string, unknown>>;
+    dataKeys?: string[];
+    dataLabels?: Record<string, string>;
+    categoryKey?: string;
+    colorConfig?: Record<string, { label?: string; color?: string }>;
+    className?: string;
+    maxBarSize?: number;
+}
+
+export interface ChartLineMultipleProps {
+    data: Array<Record<string, unknown>>;
+    dataKeys?: string[];
+    dataLabels?: Record<string, string>;
+    categoryKey?: string;
+    colorConfig?: Record<string, { label?: string; color?: string }>;
+    className?: string;
+    lineType?: 'monotone' | 'linear' | 'step' | 'stepBefore' | 'stepAfter';
+    strokeWidth?: number;
+    showDots?: boolean;
+}
+
+export interface ChartAreaInteractiveProps {
+    data: Array<Record<string, unknown>>;
+    dataKeys?: string[];
+    dataLabels?: Record<string, string>;
+    categoryKey?: string;
+    colorConfig?: Record<string, { label?: string; color?: string }>;
+    className?: string;
+    areaType?: 'monotone' | 'linear' | 'natural' | 'step' | 'stepBefore' | 'stepAfter';
+    strokeWidth?: number;
+    stacked?: boolean;
+    gradientOpacity?: { start: number; end: number };
+}
+
+export interface RangeColor {
+    startColor: string;
+    endColor: string;
+}
+
+export interface ChartGaugeProps {
+    value: number;
+    title?: string;
+    subtitle?: string;
+    className?: string;
+    thresholds?: { low: number; medium: number };
+    colorConfig?: { low: RangeColor; medium: RangeColor; high: RangeColor };
+    rangeLabels?: { low: string; medium: string; high: string };
+    legendLabels?: { low: string; medium: string; high: string };
+    innerRadius?: number;
+    outerRadius?: number;
+}

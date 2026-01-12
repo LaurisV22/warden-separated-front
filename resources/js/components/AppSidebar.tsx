@@ -31,7 +31,7 @@ const mainNavItems: NavItem[] = [
     },
     {
         title: 'KRI Monitoring',
-        href: '/404',
+        href: '/kri-monitoring',
         icon: ChartNoAxesColumn,
     },
     {

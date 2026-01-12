@@ -42,6 +42,8 @@ class DatabaseSeeder extends Seeder
 
             AccountSeeder::class,
             TransactionSeeder::class,
+
+            CddKriDemoSeeder::class,
         ]);
     }
 

@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Domain\Corporate\Models\Corporate;
+use App\Domain\Shared\Enums\RiskLevel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -34,5 +35,54 @@ class CorporateFactory extends Factory
             'industry' => fake()->boolean(70) ? fake()->randomElement(['Technology', 'Finance', 'Healthcare', 'Retail', 'Manufacturing', 'Services']) : null,
             'country_of_incorporation' => fake()->boolean(90) ? fake()->countryCode() : null,
         ];
+    }
+
+    public function withRiskLevel(?RiskLevel $riskLevel = null): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'risk_level' => $riskLevel ?? fake()->randomElement(RiskLevel::cases()),
+        ]);
+    }
+
+    public function lowRisk(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'risk_level' => RiskLevel::low,
+        ]);
+    }
+
+    public function mediumRisk(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'risk_level' => RiskLevel::medium,
+        ]);
+    }
+
+    public function highRisk(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'risk_level' => RiskLevel::high,
+        ]);
+    }
+
+    public function veryHighRisk(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'risk_level' => RiskLevel::very_high,
+        ]);
+    }
+
+    public function criticalRisk(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'risk_level' => RiskLevel::critical,
+        ]);
+    }
+
+    public function prohibitedRisk(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'risk_level' => RiskLevel::prohibited,
+        ]);
     }
 }

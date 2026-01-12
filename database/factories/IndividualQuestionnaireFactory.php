@@ -23,15 +23,15 @@ class IndividualQuestionnaireFactory extends Factory
     public function definition(): array
     {
         $accountPurpose = fake()->randomElement([
-            'Application testing', 'Investment', 'Savings', 'Payments', 'Remittances', 'Trading'
+            'Application testing', 'Investment', 'Savings', 'Payments', 'Remittances', 'Trading',
         ]);
 
         $occupation = fake()->randomElement([
-            'Employed', 'Self-employed', 'Student', 'Unemployed', 'Retired', 'Freelancer'
+            'Employed', 'Self-employed', 'Student', 'Unemployed', 'Retired', 'Freelancer',
         ]);
 
         $sourceOfWealth = fake()->randomElement([
-            'Sale of the company', 'Salary', 'Business income', 'Inheritance', 'Investments', 'Gifts'
+            'Sale of the company', 'Salary', 'Business income', 'Inheritance', 'Investments', 'Gifts',
         ]);
 
         $monthlyTurnover = fake()->numberBetween(1, 120) * 1000;
@@ -73,5 +73,40 @@ class IndividualQuestionnaireFactory extends Factory
             ],
             'submitted_at' => fake()->optional()->dateTimeBetween('-1 year', 'now'),
         ];
+    }
+
+    public function withExpirationDate(?\DateTimeInterface $expirationDate = null): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'expiration_date' => $expirationDate?->format('Y-m-d') ?? fake()->dateTimeBetween('-1 year', '+2 years')?->format('Y-m-d'),
+        ]);
+    }
+
+    public function expired(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'expiration_date' => fake()->dateTimeBetween('-1 year', '-1 day')?->format('Y-m-d'),
+        ]);
+    }
+
+    public function expiringSoon(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'expiration_date' => fake()->dateTimeBetween('now', '+90 days')?->format('Y-m-d'),
+        ]);
+    }
+
+    public function submitted(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'submitted_at' => fake()->dateTimeBetween('-1 year', 'now'),
+        ]);
+    }
+
+    public function notSubmitted(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'submitted_at' => null,
+        ]);
     }
 }

@@ -17,6 +17,8 @@ use App\Http\Controllers\Individual\HistoryController as IndividualHistoryContro
 use App\Http\Controllers\Individual\IndexController as IndividualIndexController;
 use App\Http\Controllers\Individual\QuestionnaireController;
 use App\Http\Controllers\Individual\SessionController as IndividualSessionController;
+use App\Http\Controllers\KriMonitoring\CddController;
+use App\Http\Controllers\KriMonitoring\IndexController as KriMonitoringIndexController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -25,6 +27,15 @@ Route::get('/', function () {
 
 Route::middleware(['tenant', 'auth', 'verified'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('kri-monitoring', [KriMonitoringIndexController::class, 'index'])->name('kri-monitoring');
+    Route::get('kri-monitoring/cdd', [CddController::class, 'index'])->name('kri-monitoring.cdd');
+    Route::get('kri-monitoring/cdd/completion', [CddController::class, 'showCompletionDetails'])->name('kri-monitoring.cdd.completion');
+    Route::get('kri-monitoring/cdd/completion/customers', [CddController::class, 'showCompletionDetailsCustomers'])->name('kri-monitoring.cdd.completion.customers');
+    Route::get('kri-monitoring/cdd/classification', [CddController::class, 'showClassifications'])->name('kri-monitoring.cdd.classification');
+    Route::get('kri-monitoring/cdd/classification/individuals', [CddController::class, 'showClassificationIndividuals'])->name('kri-monitoring.cdd.classification.individuals');
+    Route::get('kri-monitoring/cdd/classification/corporates', [CddController::class, 'showClassificationCorporates'])->name('kri-monitoring.cdd.classification.corporates');
+    Route::get('kri-monitoring/cdd/expiration/projection', [CddController::class, 'showExpiredFilesProjection'])->name('kri-monitoring.cdd.expiration.projection');
+    Route::get('kri-monitoring/cdd/expiration/current', [CddController::class, 'showExpiredFilesPercentage'])->name('kri-monitoring.cdd.expiration.current');
 
     Route::get('corporates', [CorporateIndexController::class, 'index'])->name('corporates.index');
     Route::get('corporates/{corporate}/customer-status', [CorporateCustomerStatusController::class, 'index'])->name('corporates.customer-status');

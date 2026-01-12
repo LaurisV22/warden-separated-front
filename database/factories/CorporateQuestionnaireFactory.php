@@ -13,7 +13,6 @@ class CorporateQuestionnaireFactory extends Factory
 {
     protected $model = Questionnaire::class;
 
-
     /**
      * Define the model's default state.
      *
@@ -23,12 +22,12 @@ class CorporateQuestionnaireFactory extends Factory
     {
         $businessType = fake()->randomElement([
             'Technology', 'Financial Services', 'Manufacturing', 'Retail', 'Healthcare',
-            'Consulting', 'E-commerce', 'Real Estate', 'Education', 'Hospitality'
+            'Consulting', 'E-commerce', 'Real Estate', 'Education', 'Hospitality',
         ]);
 
         $businessPurpose = fake()->randomElement([
             'International trade', 'Investment management', 'Service provision',
-            'Product sales', 'Software development', 'Consulting services'
+            'Product sales', 'Software development', 'Consulting services',
         ]);
 
         $monthlyTurnover = fake()->numberBetween(10, 5000) * 10000;
@@ -82,7 +81,7 @@ class CorporateQuestionnaireFactory extends Factory
                 'ownership_percentage' => $ownershipPercentage,
                 'nationality' => fake()->country(),
                 'date_of_birth' => fake()->dateTimeBetween('-70 years', '-21 years')?->format('Y-m-d'),
-                'address' => fake()->streetAddress() . ', ' . fake()->city() . ', ' . fake()->postcode() . ', ' . fake()->country(),
+                'address' => fake()->streetAddress().', '.fake()->city().', '.fake()->postcode().', '.fake()->country(),
                 'pep_status' => fake()->boolean(10),
             ];
 
@@ -133,7 +132,7 @@ class CorporateQuestionnaireFactory extends Factory
                     'ownership_percentage' => $ownershipPercentage,
                     'date_of_birth' => fake()->dateTimeBetween('-70 years', '-21 years')?->format('Y-m-d'),
                     'nationality' => fake()->country(),
-                    'address' => fake()->streetAddress() . ', ' . fake()->city() . ', ' . fake()->postcode() . ', ' . fake()->country(),
+                    'address' => fake()->streetAddress().', '.fake()->city().', '.fake()->postcode().', '.fake()->country(),
                     'pep_status' => fake()->boolean(10),
                 ];
             }
@@ -208,7 +207,7 @@ class CorporateQuestionnaireFactory extends Factory
                     'acting_as' => fake()->randomElement(['Acting on a Power of Attorney', 'Director', 'Authorized Signatory', 'Legal Representative']),
                     'nationality' => fake()->country(),
                     'date_of_birth' => fake()->dateTimeBetween('-70 years', '-21 years')?->format('Y-m-d'),
-                    'address' => fake()->streetAddress() . ', ' . fake()->city() . ', ' . fake()->postcode() . ', ' . fake()->country(),
+                    'address' => fake()->streetAddress().', '.fake()->city().', '.fake()->postcode().', '.fake()->country(),
                     'phone' => fake()->phoneNumber(),
                     'email' => fake()->safeEmail(),
                 ],
@@ -237,5 +236,50 @@ class CorporateQuestionnaireFactory extends Factory
             ],
             'submitted_at' => fake()->optional()->dateTimeBetween('-1 year', 'now'),
         ];
+    }
+
+    public function withExpirationDate(?\DateTimeInterface $expirationDate = null): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'expiration_date' => $expirationDate?->format('Y-m-d') ?? fake()->dateTimeBetween('-1 year', '+2 years')?->format('Y-m-d'),
+        ]);
+    }
+
+    public function expired(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'expiration_date' => fake()->dateTimeBetween('-1 year', '-1 day')?->format('Y-m-d'),
+        ]);
+    }
+
+    public function expiringSoon(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'expiration_date' => fake()->dateTimeBetween('now', '+90 days')?->format('Y-m-d'),
+        ]);
+    }
+
+    public function submitted(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'submitted_at' => fake()->dateTimeBetween('-1 year', 'now'),
+        ]);
+    }
+
+    public function notSubmitted(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'submitted_at' => null,
+        ]);
+    }
+
+    public function highRiskCountry(): static
+    {
+        $highRiskCountries = ['AF', 'IR', 'KP', 'SY'];
+
+        return $this->state(fn (array $attributes) => [
+            'legal_country' => fake()->randomElement($highRiskCountries),
+            'factual_country' => fake()->randomElement($highRiskCountries),
+        ]);
     }
 }

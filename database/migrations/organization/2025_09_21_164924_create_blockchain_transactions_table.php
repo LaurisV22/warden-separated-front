@@ -36,9 +36,9 @@ return new class extends Migration
             $table->jsonb('metadata')->nullable();
             $table->timestampsTz();
 
-            $table->index(['blockchain_wallet_id', 'transaction_date']);
-            $table->index(['blockchain_wallet_id', 'type', 'transaction_date']);
-            $table->index(['network', 'tx_hash']);
+            $table->index(['blockchain_wallet_id', 'transaction_date'], 'blockchain_tx_wallet_date_idx');
+            $table->index(['blockchain_wallet_id', 'type', 'transaction_date'], 'blockchain_tx_wallet_type_date_idx');
+            $table->index(['network', 'tx_hash'], 'blockchain_tx_network_hash_idx');
         });
     }
 
