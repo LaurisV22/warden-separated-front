@@ -36,6 +36,7 @@ class SwitchTenantDatabaseDriverTask implements SwitchTenantTask
         }
 
         config([
+            "database.connections.{$tenantConnectionName}.driver" => config("organizations.{$databaseName}.driver") ?? config("database.connections.{$tenantConnectionName}.driver"),
             "database.connections.{$tenantConnectionName}.url" => config("organizations.{$databaseName}.url"),
             "database.connections.{$tenantConnectionName}.host" => config("organizations.{$databaseName}.host"),
             "database.connections.{$tenantConnectionName}.port" => config("organizations.{$databaseName}.port"),
@@ -45,6 +46,7 @@ class SwitchTenantDatabaseDriverTask implements SwitchTenantTask
         ]);
 
         app('db')->extend($tenantConnectionName, function ($config, $name) use ($databaseName) {
+            $config['driver'] = config("organizations.{$databaseName}.driver") ?? ($config['driver'] ?? null);
             $config['url'] = config("organizations.{$databaseName}.url");
             $config['host'] = config("organizations.{$databaseName}.host");
             $config['port'] = config("organizations.{$databaseName}.port");

@@ -114,13 +114,15 @@ return [
         ],
 
         'organization' => [
-            'driver' => 'pgsql',
-            'url' => null,
-            'host' => null,
-            'port' => null,
-            'database' => null,
-            'username' => null,
-            'password' => null,
+            // Tenant DB connection; populated at runtime by multitenancy task.
+            // Defaults allow running locally on sqlite without Postgres.
+            'driver' => env('ORGANIZATION_DB_DRIVER', 'pgsql'),
+            'url' => env('ORGANIZATION_DB_URL'),
+            'host' => env('ORGANIZATION_DB_HOST'),
+            'port' => env('ORGANIZATION_DB_PORT'),
+            'database' => env('ORGANIZATION_DB_DATABASE'),
+            'username' => env('ORGANIZATION_DB_USERNAME'),
+            'password' => env('ORGANIZATION_DB_PASSWORD'),
             'charset' => env('ORGANIZATION_DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
